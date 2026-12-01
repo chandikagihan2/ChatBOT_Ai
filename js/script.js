@@ -67,6 +67,10 @@ const observer = new MutationObserver(() => {
 
     });
 
+        document.getElementById("inputText").value="";
+
+
+
 });
 
 observer.observe(chatArea, {
