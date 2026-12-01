@@ -29,3 +29,57 @@ body {
     color: #a5b4fc;
     font-weight: bold;
 }
+
+.chatArea {
+    height: 70vh;
+    width: 100%;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+    background-color: #202433;
+    border: 1px solid #34384a;
+    border-radius: 15px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    overflow-y: auto;
+}
+
+.message {
+    padding: 12px 18px;
+    max-width: 75%;
+    color: white;
+    border-radius: 15px;
+    overflow-wrap: anywhere;
+}
+
+.userMessage {
+    background-color: #2563eb;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+}
+
+.aiMessage {
+    background-color: #303443;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+}
+
+.aiMessage {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.aiMessage pre {
+    max-width: 100%;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow-x: auto;
+}
+
+.aiMessage code {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
