@@ -84,3 +84,34 @@ body {
     overflow-wrap: anywhere;
 }
 
+.inputArea {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    padding: 10px;
+    background-color: #202433;
+    border: 1px solid #34384a;
+    border-radius: 15px;
+}
+
+.inputText {
+    background-color: #303443;
+    color: white;
+    border: none;
+    padding: 12px;
+}
+
+.inputText:focus {
+    background-color: #303443;
+    color: white;
+    box-shadow: 0 0 0 2px #2563eb;
+}
+
+.inputText::placeholder {
+    color: #a0a6b5;
+}
+
+.inputArea button {
+    padding: 10px 25px;
+    border-radius: 10px;
+}
