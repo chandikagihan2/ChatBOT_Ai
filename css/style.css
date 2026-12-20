@@ -100,9 +100,9 @@
  }
 
  .inputText:focus {
-     background-color: #303443;
-     color: white;
-     box-shadow: 0 0 0 2px #2563eb;
+     background-color: #F9F7FF;
+     color: #171717;
+     box-shadow: 0 0 0 2px #7C3AED;
  }
 
  .inputText::placeholder {
@@ -117,5 +117,5 @@
  }
 
  .inputArea button:hover {
-    background-color: #6D28D9;
-}
+     background-color: #6D28D9;
+ }
