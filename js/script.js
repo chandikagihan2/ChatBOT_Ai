@@ -22,6 +22,7 @@ function clicked() {
     };
 
     let answer;
+    
     document.getElementById("chatArea").innerHTML="";
     fetch("https://api.groq.com/openai/v1/responses", requestOptions)
         .then((response) => response.json())
