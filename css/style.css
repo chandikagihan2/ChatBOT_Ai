@@ -134,3 +134,16 @@
          height: 65vh;
      }
  }
+
+ .chatArea::-webkit-scrollbar {
+     width: 6px;
+ }
+
+ .chatArea::-webkit-scrollbar-thumb {
+     background-color: #C4B5FD;
+     border-radius: 10px;
+ }
+
+ .chatArea::-webkit-scrollbar-track {
+     background-color: transparent;
+ }
