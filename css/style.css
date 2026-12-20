@@ -174,3 +174,25 @@
  .aiMessage strong {
      font-weight: bold;
  }
+
+ .aiMessage pre {
+    background-color: #171717;
+    color: #F9FAFB;
+    padding: 16px;
+    border-radius: 10px;
+    margin: 15px 0;
+    overflow-x: auto;
+}
+
+.aiMessage pre code {
+    color: #F9FAFB;
+    font-family: Consolas, monospace;
+    font-size: 14px;
+}
+
+.aiMessage code {
+    background-color: #F3F0FF;
+    color: #7C3AED;
+    padding: 3px 6px;
+    border-radius: 5px;
+}
