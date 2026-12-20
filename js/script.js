@@ -1,87 +1,96 @@
-const dataArray = [];
 
-function clicked() {
+const chatHistory = [];
 
-    const myHeaders = new Headers();
-    myHeaders.append("Authorization", "Bearer ");
-    myHeaders.append("Content-Type", "application/json");
-    myHeaders.append("Cookie", "__cf_bm=K0Q6ESO8M4KQKmTZo_kMgQS71sy7mBWcAFJZNsq24.s-1796048351.7194796-1.0.1.1-I3BhJydBJEi7ZO1G3BunLuzuoEqvU4XZv8etijomM4g.gv1kor9gofqMitSbUtDXf5Rolk5l_41wljm3FYfTfVc7FOgl5MCcJsJzJm.UxArYpl0uFwTwaR1eRyIj4vsH");
+async function clicked() {
 
-    let question = document.getElementById("inputText").value;
+    const inputText = document.getElementById("inputText");
+    const chatArea = document.getElementById("chatArea");
+    const sendButton = document.querySelector(".inputArea button");
 
-    const raw = JSON.stringify({
-        "model": "openai/gpt-oss-20b",
-        "input": question
+    const question = inputText.value.trim();
+
+    if (question === "") {
+        return;
+    }
+
+    inputText.value = "";
+
+    const userMessage = document.createElement("div");
+    userMessage.className = "message userMessage";
+    userMessage.textContent = question;
+
+    chatArea.appendChild(userMessage);
+
+    chatHistory.push({
+        role: "user",
+        content: question
     });
 
-    const requestOptions = {
-        method: "POST",
-        headers: myHeaders,
-        body: raw,
-        redirect: "follow"
-    };
+    const aiMessage = document.createElement("div");
+    aiMessage.className = "message aiMessage";
+    aiMessage.textContent = "Thinking...";
 
-    let answer;
-    
-    document.getElementById("chatArea").innerHTML="";
-    fetch("https://api.groq.com/openai/v1/responses", requestOptions)
-        .then((response) => response.json())
-        .then((result) => {
-            answer = result.output[1].content[0].text;
-            
-            let details = {
-                question: question,
-                answer: answer
-            }
-            dataArray.push(details);
+    chatArea.appendChild(aiMessage);
 
-            for (let i = 0; i < dataArray.length; i++) {
-                document.getElementById("chatArea").innerHTML += `
-                <div class="message userMessage">
-                    ${dataArray[i].question}
-                </div>
+    chatArea.scrollTop = chatArea.scrollHeight;
 
-                <div class="message aiMessage">
-                ${dataArray[i].answer}
-                </div>
-                `;
-            }
-        })
+    sendButton.disabled = true;
+
+    try {
+
+        const response = await fetch("/api/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                messages: chatHistory
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Something went wrong");
+        }
+
+        const answer = result.answer;
+
+        chatHistory.push({
+            role: "assistant",
+            content: answer
+        });
+
+        aiMessage.innerHTML = DOMPurify.sanitize(
+            marked.parse(answer)
+        );
+
+    } catch (error) {
+
+        aiMessage.textContent = "Error: " + error.message;
+
+        console.error(error);
+
+        chatHistory.pop();
+
+    } finally {
+
+        sendButton.disabled = false;
+
+        chatArea.scrollTop = chatArea.scrollHeight;
+
+        inputText.focus();
+
+    }
 
 }
 
-const chatArea = document.getElementById("chatArea");
-
-const observer = new MutationObserver(() => {
-
-    const aiMessages = document.querySelectorAll(".aiMessage:not([data-formatted])");
-
-    aiMessages.forEach((message) => {
-
-        const markdownText = message.textContent;
-
-        message.innerHTML = DOMPurify.sanitize(
-            marked.parse(markdownText)
-        );
-
-        message.dataset.formatted = "true";
-
-    });
-
-        document.getElementById("inputText").value="";
-
-
-
-});
-
-observer.observe(chatArea, {
-    childList: true,
-    subtree: true
-});
+window.clicked = clicked;
 
 document.getElementById("inputText").addEventListener("keydown", function(event) {
 
     if (event.key === "Enter") {
+        event.preventDefault();
         clicked();
     }
 
