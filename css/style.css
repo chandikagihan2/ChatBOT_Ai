@@ -196,3 +196,10 @@
     padding: 3px 6px;
     border-radius: 5px;
 }
+
+.aiMessage pre code {
+    background-color: transparent;
+    color: #F9FAFB;
+    padding: 0;
+    border-radius: 0;
+}
