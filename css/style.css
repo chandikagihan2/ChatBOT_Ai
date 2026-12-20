@@ -61,12 +61,10 @@ body {
 }
 
 .aiMessage {
-    background-color: #303443;
+    background-color: #FFFFFF;
+    color: #171717;
     align-self: flex-start;
     border-bottom-left-radius: 4px;
-}
-
-.aiMessage {
     min-width: 0;
     white-space: normal;
     overflow-wrap: anywhere;
