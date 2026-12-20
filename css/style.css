@@ -147,3 +147,30 @@
  .chatArea::-webkit-scrollbar-track {
      background-color: transparent;
  }
+
+ .aiMessage h1,
+ .aiMessage h2,
+ .aiMessage h3 {
+     margin-top: 20px;
+     margin-bottom: 12px;
+     font-weight: bold;
+ }
+
+ .aiMessage p {
+     margin-bottom: 12px;
+     line-height: 1.7;
+ }
+
+ .aiMessage ul,
+ .aiMessage ol {
+     padding-left: 25px;
+     margin-bottom: 15px;
+ }
+
+ .aiMessage li {
+     margin-bottom: 6px;
+ }
+
+ .aiMessage strong {
+     font-weight: bold;
+ }
