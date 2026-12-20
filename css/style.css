@@ -1,115 +1,121 @@
- *{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+ * {
+     margin: 0;
+     padding: 0;
+     box-sizing: border-box;
+ }
 
-body {
-    background-color: #171923;
-    font-family: Arial, sans-serif;
-    color: white;
-}
+ body {
+     background-color: #171923;
+     font-family: Arial, sans-serif;
+     color: white;
+ }
 
-.background {
-    min-height: 100vh;
-    background-color: #FFFFFF;
-    padding: 20px 0;
-}
+ .background {
+     min-height: 100vh;
+     background-color: #FFFFFF;
+     padding: 20px 0;
+ }
 
-.container {
-    width: 100%;
-    max-width: 1000px;
-    margin-left: auto;
-    margin-right: auto;
-}
+ .container {
+     width: 100%;
+     max-width: 1000px;
+     margin-left: auto;
+     margin-right: auto;
+ }
 
-.tag1 {
-    text-align: center;
-    padding: 15px;
-    color: #7C3AED;
-    font-weight: bold;
-}
+ .tag1 {
+     text-align: center;
+     padding: 15px;
+     color: #7C3AED;
+     font-weight: bold;
+ }
 
-.chatArea {
-    height: 70vh;
-    width: 100%;
-    max-width: 1000px;
-    margin-left: auto;
-    margin-right: auto;
-    background-color: #F3F0FF;
-    border: 1px solid #E5DDFB;
-    border-radius: 20px;
-    padding: 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-    overflow-y: auto;
-}
+ .chatArea {
+     height: 70vh;
+     width: 100%;
+     max-width: 1000px;
+     margin-left: auto;
+     margin-right: auto;
+     background-color: #F3F0FF;
+     border: 1px solid #E5DDFB;
+     border-radius: 20px;
+     padding: 10px;
+     display: flex;
+     flex-direction: column;
+     gap: 15px;
+     overflow-y: auto;
+ }
 
-.message {
-    padding: 12px 18px;
-    max-width: 75%;
-    color: white;
-    border-radius: 15px;
-    overflow-wrap: anywhere;
-}
+ .message {
+     padding: 12px 18px;
+     max-width: 75%;
+     color: white;
+     border-radius: 15px;
+     overflow-wrap: anywhere;
+ }
 
-.userMessage {
-    background-color: #7C3AED;
-    align-self: flex-end;
-    border-bottom-right-radius: 4px;
-}
+ .userMessage {
+     background-color: #7C3AED;
+     align-self: flex-end;
+     border-bottom-right-radius: 4px;
+ }
 
-.aiMessage {
-    background-color: #FFFFFF;
-    color: #171717;
-    align-self: flex-start;
-    border-bottom-left-radius: 4px;
-    min-width: 0;
-    white-space: normal;
-    overflow-wrap: anywhere;
-}
+ .aiMessage {
+     background-color: #FFFFFF;
+     color: #171717;
+     align-self: flex-start;
+     border-bottom-left-radius: 4px;
+     min-width: 0;
+     white-space: normal;
+     overflow-wrap: anywhere;
+ }
 
-.aiMessage pre {
-    max-width: 100%;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    overflow-x: auto;
-}
+ .aiMessage pre {
+     max-width: 100%;
+     white-space: pre-wrap;
+     overflow-wrap: anywhere;
+     overflow-x: auto;
+ }
 
-.aiMessage code {
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-}
+ .aiMessage code {
+     white-space: pre-wrap;
+     overflow-wrap: anywhere;
+ }
 
-.inputArea {
-    display: flex;
-    gap: 10px;
-    margin-top: 15px;
-    padding: 10px;
-    background-color: #202433;
-    border: 1px solid #34384a;
-    border-radius: 15px;
-}
+ .inputArea {
+     display: flex;
+     gap: 10px;
+     margin-top: 15px;
+     padding: 10px;
+     background-color: #FFFFFF;
+     border: 1px solid #E5DDFB;
+     border-radius: 15px;
+ }
 
-.inputText {
-    background-color: #303443;
-    color: white;
-    border: none;
-    padding: 12px;
-}
+ .inputText {
+     background-color: #F9F7FF;
+     color: #171717;
+     border: none;
+     padding: 12px;
+ }
 
-.inputText:focus {
-    background-color: #303443;
-    color: white;
-    box-shadow: 0 0 0 2px #2563eb;
-}
+ .inputText:focus {
+     background-color: #303443;
+     color: white;
+     box-shadow: 0 0 0 2px #2563eb;
+ }
 
-.inputText::placeholder {
-    color: #a0a6b5;
-}
+ .inputText::placeholder {
+     color: #a0a6b5;
+ }
 
-.inputArea button {
-    padding: 10px 25px;
-    border-radius: 10px;
+ .inputArea button {
+     background-color: #7C3AED;
+     color: #FFFFFF;
+     padding: 10px 25px;
+     border-radius: 10px;
+ }
+
+ .inputArea button:hover {
+    background-color: #6D28D9;
 }
