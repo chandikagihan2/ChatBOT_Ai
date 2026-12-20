@@ -12,7 +12,7 @@ body {
 
 .background {
     min-height: 100vh;
-    background-color: #171923;
+    background-color: #FFFFFF;
     padding: 20px 0;
 }
 
@@ -26,7 +26,7 @@ body {
 .tag1 {
     text-align: center;
     padding: 15px;
-    color: #a5b4fc;
+    color: #171717;
     font-weight: bold;
 }
 
@@ -36,9 +36,9 @@ body {
     max-width: 1000px;
     margin-left: auto;
     margin-right: auto;
-    background-color: #202433;
-    border: 1px solid #34384a;
-    border-radius: 15px;
+    background-color: #F3F0FF;
+    border: 1px solid #E5DDFB;
+    border-radius: 20px;
     padding: 10px;
     display: flex;
     flex-direction: column;
