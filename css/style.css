@@ -106,7 +106,7 @@
  }
 
  .inputText::placeholder {
-     color: #a0a6b5;
+     color: #9CA3AF;
  }
 
  .inputArea button {
@@ -118,4 +118,19 @@
 
  .inputArea button:hover {
      background-color: #6D28D9;
+ }
+
+ @media (max-width: 576px) {
+     .inputArea {
+         gap: 5px;
+         padding: 8px;
+     }
+
+     .inputArea button {
+         padding: 10px 15px;
+     }
+
+     .chatArea {
+         height: 65vh;
+     }
  }
