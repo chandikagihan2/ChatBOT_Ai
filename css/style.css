@@ -203,3 +203,31 @@
     padding: 0;
     border-radius: 0;
 }
+
+/* AI Message Table Styling */
+.aiMessage table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: auto;
+    margin: 15px 0;
+}
+
+.aiMessage th,
+.aiMessage td {
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+    border: 1px solid #E5DDFB;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+.aiMessage th {
+    background-color: #F3F0FF;
+    font-weight: bold;
+}
+
+.aiMessage th:first-child,
+.aiMessage td:first-child {
+    min-width: 130px;
+}
